@@ -1,0 +1,13 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <rect width="200" height="200" rx="28" fill="#173229"/>
+  <g>
+    <circle cx="100" cy="100" r="72" fill="none" stroke="#BE9A5C" stroke-width="3.5" opacity="0.9"/>
+    <g fill="#C2A15E">
+      <path d="M100 30 L92 100 L100 100 Z" opacity="0.7"/><path d="M100 30 L108 100 L100 100 Z"/>
+      <path d="M170 100 L100 92 L100 100 Z" opacity="0.7"/><path d="M170 100 L100 108 L100 100 Z"/>
+      <path d="M100 170 L108 100 L100 100 Z" opacity="0.7"/><path d="M100 170 L92 100 L100 100 Z"/>
+      <path d="M30 100 L100 108 L100 100 Z" opacity="0.7"/><path d="M30 100 L100 92 L100 100 Z"/>
+    </g>
+    <text x="100" y="104" text-anchor="middle" dominant-baseline="central" font-family="Baskerville, Georgia, serif" font-size="66" fill="#E4CB93">W</text>
+  </g>
+</svg>
