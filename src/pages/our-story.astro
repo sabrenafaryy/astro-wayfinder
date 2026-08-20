@@ -1,0 +1,30 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Compass from "../components/Compass.astro";
+---
+<Layout title="Our Story — Wayfinder & Co." description="Wayfinder & Co. exists to help families travel with confidence, intention, and peace of mind — with a trusted guide from inspiration to homecoming.">
+  <section class="bg-ever text-cream py-[clamp(70px,10vw,120px)] text-center">
+    <div class="mx-auto max-w-3xl px-6">
+      <Compass variant="mark" color="#F5EEE1" class="w-14 h-14 mx-auto mb-6 opacity-90" />
+      <p class="eyebrow eyebrow-light mb-5">Our Story</p>
+      <h1 style="font-size:clamp(2rem,5vw,3rem);">Every journey deserves a trusted guide</h1>
+    </div>
+  </section>
+
+  <section class="py-[clamp(64px,9vw,120px)] bg-paper">
+    <div class="mx-auto max-w-[62ch] px-6 text-center">
+      <p class="font-serif italic text-ever leading-[1.42] reveal" style="font-size:clamp(1.5rem,3vw,2rem);">We don't begin by asking where you want to go. We begin by asking what story you want this journey to tell.</p>
+
+      <div class="rule max-w-[180px] mx-auto my-11 reveal"><span class="dot"></span></div>
+
+      <div class="text-left text-[1.05rem] text-ink leading-[1.85] flex flex-col gap-6 reveal">
+        <p>Wayfinder &amp; Co. exists to help people travel with confidence, intention, and peace of mind. We believe exceptional journeys begin long before departure — with listening, thoughtful planning, and trusted guidance.</p>
+        <p>Our role is not simply to arrange travel, but to help you create experiences that become part of your family's story. Every recommendation, itinerary, and detail is designed to support that story and to feel effortless from beginning to end.</p>
+        <p>We measure success by the memories our clients make, not the number of trips we book. We value integrity over convenience, preparation over assumption, and service over recognition — and we strive to leave every person better than we found them.</p>
+      </div>
+
+      <p class="font-serif italic text-plum text-[1.2rem] mt-11 reveal">— Tracy Fannin, Founder</p>
+      <div class="reveal"><a href="/plan-your-journey" class="btn btn-ever mt-9">Begin Your Journey</a></div>
+    </div>
+  </section>
+</Layout>

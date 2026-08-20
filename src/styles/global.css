@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------
+   Wayfinder & Co. — brand design system
+   Palette + type from Tracy's Visual Identity Guide.
+   System-native fonts (no CDN) so it renders crisp with no webfont risk.
+--------------------------------------------------------------- */
+@theme {
+  --color-cream: #F5EEE1;
+  --color-paper: #FBF7EF;
+  --color-ever: #173229;
+  --color-ever-deep: #0F241D;
+  --color-ever-mid: #294A3C;
+  --color-plum: #4C2340;
+  --color-plum-mid: #6E3357;
+  --color-gold: #BE9A5C;
+  --color-gold-deep: #9A7838;
+  --color-ink: #1B2A23;
+  --color-taupe: #6E6656;
+  --color-line: rgba(23, 50, 41, 0.16);
+
+  --font-serif: "Hoefler Text", "Baskerville", "Big Caslon", Georgia, "Times New Roman", serif;
+  --font-sans: "Optima", "Gill Sans", "Gill Sans MT", "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    text-wrap: balance;
+    letter-spacing: 0.01em;
+  }
+  :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+}
+
+@layer components {
+  /* letterspaced label */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--color-gold-deep);
+    font-weight: 600;
+  }
+  .eyebrow-light { color: var(--color-gold); }
+
+  /* buttons */
+  .btn {
+    display: inline-block;
+    font-family: var(--font-sans);
+    font-size: 0.76rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 15px 30px;
+    border: 1px solid var(--color-gold);
+    background: var(--color-gold);
+    color: var(--color-ever-deep);
+    transition: background 0.3s, transform 0.3s, color 0.3s;
+    cursor: pointer;
+  }
+  .btn:hover { background: #d3b071; transform: translateY(-2px); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--color-cream);
+    border-color: rgba(245, 238, 225, 0.4);
+  }
+  .btn-ghost:hover { border-color: var(--color-gold); color: var(--color-gold); background: transparent; }
+  .btn-ever { background: var(--color-ever); border-color: var(--color-ever); color: var(--color-cream); }
+  .btn-ever:hover { background: var(--color-ever-mid); }
+
+  /* compass-diamond divider */
+  .rule { display: flex; align-items: center; gap: 14px; }
+  .rule::before, .rule::after { content: ""; height: 1px; background: var(--color-line); flex: 1; }
+  .rule .dot { width: 9px; height: 9px; transform: rotate(45deg); border: 1px solid var(--color-gold-deep); }
+  .rule-light::before, .rule-light::after { background: rgba(245, 238, 225, 0.22); }
+
+  /* atmospheric photo stand-ins (until real photography drops in) */
+  .plate { position: relative; overflow: hidden; border: 1px solid var(--color-line);
+    box-shadow: 0 24px 50px -30px rgba(15, 36, 29, 0.55); }
+  .plate-coast { background: linear-gradient(165deg, #5b8a74 0%, #2c4a3c 50%, #173229 100%); }
+  .plate-dusk { background: linear-gradient(165deg, #8a6a34 0%, #5e2e50 48%, #3a1a30 100%); }
+  .plate-morning { background: linear-gradient(165deg, #d9c39a 0%, #be9a5c 45%, #7a5f30 100%); }
+  .plate-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 20px 22px; color: var(--color-cream);
+    background: linear-gradient(transparent, rgba(9, 20, 16, 0.7));
+    font-size: 0.66rem; letter-spacing: 0.22em; text-transform: uppercase; }
+}
+
+/* gentle scroll reveal */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity 1s ease, transform 1s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}

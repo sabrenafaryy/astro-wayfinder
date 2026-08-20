@@ -1,0 +1,39 @@
+---
+import Layout from "../layouts/Layout.astro";
+const stages = [
+  { n: "Stage One", t: "The Welcome", b: "Before we talk destinations, one question sets the tone: “What story do you want this journey to tell?”" },
+  { n: "Stage Two", t: "Discovery", b: "We listen more than we speak — travel styles, hopes, celebrations, pace, and what would make this trip unforgettable." },
+  { n: "Stage Three", t: "Dream & Design", b: "Thoughtfully curated options instead of overwhelming choices, each chosen to fit the story you want to create." },
+  { n: "Stage Four", t: "Commitment", b: "Once the journey is chosen, uncertainty is replaced with confidence. Every important detail is handled." },
+  { n: "Stage Five", t: "Journey Preparation", b: "Timelines, reminders, documents, packing notes, and destination insights — so you feel fully prepared, never stressed." },
+  { n: "Stage Six", t: "Bon Voyage", b: "A heartfelt departure note, and the quiet reassurance that we're only a message away." },
+  { n: "Stage Seven", t: "During Travel", b: "We remain available behind the scenes. Quiet support is one of the greatest luxuries a trusted advisor can provide." },
+  { n: "Stage Eight", t: "Welcome Home", b: "We reach out when you return — to hear about favorite memories and celebrate the experience with you." },
+  { n: "Stage Nine", t: "The Story Lives On", b: "The end of one journey is often the beginning of the next. We help you preserve the memories — and imagine what's ahead." },
+];
+---
+<Layout title="The Wayfinder Method — Wayfinder & Co." description="Nine quiet stages of care, from inspiration to homecoming. This is what it's like to plan a journey with Wayfinder & Co.">
+  <section class="bg-ever text-cream py-[clamp(70px,10vw,120px)] text-center">
+    <div class="mx-auto max-w-3xl px-6">
+      <p class="eyebrow eyebrow-light mb-5">The Wayfinder Method</p>
+      <h1 style="font-size:clamp(2rem,5vw,3rem);">From inspiration to homecoming</h1>
+      <p class="text-[rgba(245,238,225,0.75)] mt-6 max-w-[52ch] mx-auto">You should never feel like you booked a vacation — you should feel like someone helped you write one of the meaningful chapters of your life.</p>
+    </div>
+  </section>
+
+  <section class="py-[clamp(64px,9vw,120px)] bg-paper">
+    <div class="mx-auto max-w-3xl px-6">
+      <div class="border-l border-[var(--color-line)]">
+        {stages.map((s) => (
+          <div class="relative pl-12 py-7 border-b border-[var(--color-line)] last:border-b-0 reveal">
+            <span class="absolute left-[-6px] top-9 w-[11px] h-[11px] rotate-45 bg-paper border border-gold-deep"></span>
+            <span class="text-[0.66rem] tracking-[0.24em] uppercase text-gold-deep">{s.n}</span>
+            <h3 class="text-[1.32rem] my-1.5 text-ever">{s.t}</h3>
+            <p class="text-taupe text-[0.98rem] max-w-[56ch]">{s.b}</p>
+          </div>
+        ))}
+      </div>
+      <div class="text-center mt-14 reveal"><a href="/plan-your-journey" class="btn btn-ever">Begin Your Journey</a></div>
+    </div>
+  </section>
+</Layout>

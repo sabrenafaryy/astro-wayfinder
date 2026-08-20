@@ -1,0 +1,51 @@
+---
+// Wayfinder compass mark — renders static SVG at build time.
+// variant="rose"  → detailed compass rose with W (hero)
+// variant="mark"  → simple monogram compass (nav / footer / accents)
+interface Props {
+  variant?: "rose" | "mark";
+  color?: string;
+  class?: string;
+}
+const { variant = "mark", color = "#F5EEE1", class: className = "" } = Astro.props;
+
+function point(rot: number, tipY: number, halfW: number, shoulderY: number, light: string, dark: string) {
+  return `<g transform="rotate(${rot} 100 100)">`
+    + `<path d="M100 ${tipY} L${100 - halfW} ${shoulderY} L100 100 Z" fill="${dark}"/>`
+    + `<path d="M100 ${tipY} L${100 + halfW} ${shoulderY} L100 100 Z" fill="${light}"/>`
+    + `</g>`;
+}
+
+function rose() {
+  const gold = "#C2A15E", goldDk = "#8A6A34", goldLt = "#E4CB93", plum = "#7A3A64";
+  let s = "";
+  s += `<circle cx="100" cy="100" r="92" fill="none" stroke="${gold}" stroke-width="1.1" opacity="0.85"/>`;
+  s += `<circle cx="100" cy="100" r="86" fill="none" stroke="${gold}" stroke-width="0.5" opacity="0.5"/>`;
+  s += `<circle cx="100" cy="100" r="79" fill="none" stroke="${gold}" stroke-width="4" opacity="0.55" stroke-dasharray="0.6 5.7"/>`;
+  s += point(45, 44, 3.2, 84, gold, goldDk);
+  s += point(135, 44, 3.2, 84, gold, goldDk);
+  s += point(225, 44, 3.2, 84, gold, goldDk);
+  s += point(315, 44, 3.2, 84, gold, goldDk);
+  s += point(90, 18, 4.6, 86, goldLt, goldDk);
+  s += point(180, 18, 4.6, 86, goldLt, goldDk);
+  s += point(270, 18, 4.6, 86, goldLt, goldDk);
+  s += point(0, 10, 4.6, 86, goldLt, plum);
+  s += `<circle cx="100" cy="100" r="30" fill="#0f241d" fill-opacity="0.27"/>`;
+  s += `<circle cx="100" cy="100" r="30" fill="none" stroke="${gold}" stroke-width="0.8" opacity="0.8"/>`;
+  s += `<text x="100" y="100" text-anchor="middle" dominant-baseline="central" font-family="Hoefler Text, Baskerville, Georgia, serif" font-size="34" fill="${goldLt}">W</text>`;
+  return s;
+}
+
+function markSimple(c: string) {
+  const pt = (rot: number, tipY: number, hw: number) =>
+    `<g transform="rotate(${rot} 100 100)"><path d="M100 ${tipY} L${100 - hw} 100 L100 96 L${100 + hw} 100 Z" fill="${c}"/><path d="M100 ${tipY} L100 100 L${100 + hw} 100 Z" fill="${c}" opacity="0.6"/></g>`;
+  let s = `<circle cx="100" cy="100" r="90" fill="none" stroke="${c}" stroke-width="4" opacity="0.9"/>`;
+  s += pt(0, 14, 9) + pt(90, 26, 7) + pt(180, 14, 9) + pt(270, 26, 7);
+  s += pt(45, 40, 5) + pt(135, 40, 5) + pt(225, 40, 5) + pt(315, 40, 5);
+  s += `<text x="100" y="104" text-anchor="middle" dominant-baseline="central" font-family="Hoefler Text, Baskerville, Georgia, serif" font-size="70" fill="${c}">W</text>`;
+  return s;
+}
+
+const inner = variant === "rose" ? rose() : markSimple(color);
+---
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wayfinder compass mark" class={className} set:html={inner}></svg>

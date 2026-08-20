@@ -1,0 +1,30 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getCollection } from "astro:content";
+const resources = (await getCollection("resources")).sort((a, b) => a.data.order - b.data.order);
+---
+<Layout title="Resources — Wayfinder & Co." description="Thoughtful, practical guides to make family travel calmer and more joyful — packing lists, checklists, and planning tools.">
+  <section class="bg-ever text-cream py-[clamp(70px,10vw,120px)] text-center">
+    <div class="mx-auto max-w-3xl px-6">
+      <p class="eyebrow eyebrow-light mb-5">Resources</p>
+      <h1 style="font-size:clamp(2rem,5vw,3rem);">Travel, made calmer</h1>
+      <p class="text-[rgba(245,238,225,0.75)] mt-6 max-w-[52ch] mx-auto">A small library of thoughtful guides — the kind of practical help a trusted advisor offers freely, whether or not you ever plan a trip with us.</p>
+    </div>
+  </section>
+
+  <section class="py-[clamp(64px,9vw,120px)] bg-paper">
+    <div class="mx-auto max-w-4xl px-6">
+      <div class="grid gap-7 sm:grid-cols-2">
+        {resources.map((r) => (
+          <div class="bg-white border border-[var(--color-line)] border-t-[3px] border-t-gold p-8 flex flex-col reveal">
+            <span class="text-[0.62rem] tracking-[0.24em] uppercase text-gold-deep font-semibold">{r.data.fileLabel}</span>
+            <h2 class="text-[1.3rem] text-ever mt-2">{r.data.title}</h2>
+            <p class="text-taupe text-[0.95rem] mt-3 mb-6">{r.data.summary}</p>
+            <a href={r.data.downloadLink || "/plan-your-journey"} class="btn btn-ever mt-auto self-start text-[0.7rem]">Get the Guide</a>
+          </div>
+        ))}
+      </div>
+      <p class="text-center text-taupe text-[0.9rem] mt-12 reveal">More guides are on the way. Have a question we could answer with one? <a href="/plan-your-journey" class="text-gold-deep underline">Tell us.</a></p>
+    </div>
+  </section>
+</Layout>

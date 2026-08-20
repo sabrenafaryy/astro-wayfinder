@@ -1,0 +1,176 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Compass from "../components/Compass.astro";
+import { getCollection } from "astro:content";
+import home from "../content/pages/home.json";
+
+const tiers = (await getCollection("tiers")).sort((a, b) => a.data.order - b.data.order);
+const testimonials = (await getCollection("testimonials")).sort((a, b) => a.data.order - b.data.order);
+
+const pillars = [
+  { k: "One", title: "Guidance", body: "Expert advice at every step, from first inspiration to the moment you return home." },
+  { k: "Two", title: "Purpose", body: "Thoughtful planning with intention, so every detail supports the story you want to tell." },
+  { k: "Three", title: "Discovery", body: "Extraordinary experiences designed for you — never a catalog, always a considered invitation." },
+  { k: "Four", title: "Memories", body: "Stories worth telling for generations — the truest measure of a journey well made." },
+];
+---
+<Layout title={home.seoTitle} description={home.seoDescription} transparentNav={true}>
+
+  <!-- HERO -->
+  <section class="relative flex items-center min-h-[100svh] overflow-hidden text-cream" style="background-color:#0F241D;">
+    <img src="/images/travel/hero-coast.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover" />
+    <div class="absolute inset-0" style="background: radial-gradient(120% 90% at 50% 8%, rgba(34,73,58,0.80) 0%, rgba(23,50,41,0.90) 45%, rgba(15,36,29,0.97) 100%);"></div>
+    <div class="absolute inset-0 pointer-events-none"
+      style="background: radial-gradient(120% 80% at 50% 40%, transparent 55%, rgba(9,20,16,0.55) 100%);"></div>
+    <div class="relative z-10 w-full text-center px-6 pt-32 pb-24">
+      <Compass variant="rose" class="w-[min(230px,44vw)] h-auto mx-auto mb-8 drop-shadow-[0_8px_30px_rgba(0,0,0,0.35)]" />
+      <h1 class="font-serif leading-[0.98] tracking-[0.03em]" style="font-size:clamp(2.6rem,7.4vw,5.4rem);">Wayfinder&nbsp;&amp;&nbsp;Co.</h1>
+      <p class="text-[0.8rem] tracking-[0.34em] uppercase text-gold mt-6">{home.heroTagline}</p>
+      <p class="font-serif italic mx-auto mt-9 max-w-[24ch] leading-[1.5]" style="font-size:clamp(1.35rem,2.6vw,1.9rem);color:#f0e6d4;">{home.heroLede}</p>
+      <div class="flex gap-5 justify-center flex-wrap mt-11">
+        <a href="/plan-your-journey" class="btn">Begin Your Journey</a>
+        <a href="/the-method" class="btn btn-ghost">The Wayfinder Method</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- INVITATION -->
+  <section class="py-[clamp(78px,11vw,140px)] bg-paper">
+    <div class="mx-auto max-w-4xl px-6 text-center reveal">
+      <p class="eyebrow mb-6">Every Journey Deserves a Trusted Guide</p>
+      <h2 class="mx-auto max-w-[20ch] leading-[1.18]" style="font-size:clamp(1.9rem,4.4vw,3.1rem);">{home.invitationHeading}</h2>
+      <p class="text-taupe max-w-[52ch] mx-auto mt-7 text-[1.06rem]">{home.invitationBody}</p>
+    </div>
+  </section>
+
+  <!-- COMPASS PILLARS -->
+  <section class="py-[clamp(78px,11vw,140px)] bg-ever text-cream">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="text-center max-w-[52ch] mx-auto mb-16 reveal">
+        <p class="eyebrow eyebrow-light mb-5">Our Compass. Your Journey.</p>
+        <h2 style="font-size:clamp(1.9rem,4vw,2.8rem);">{home.compassHeading}</h2>
+        <p class="text-[rgba(245,238,225,0.75)] mt-5">{home.compassBody}</p>
+      </div>
+      <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {pillars.map((p) => (
+          <div class="text-center reveal">
+            <div class="rule rule-light max-w-[80px] mx-auto mb-6"><span class="dot"></span></div>
+            <span class="block text-[0.66rem] tracking-[0.28em] uppercase text-gold mb-2.5">{p.k}</span>
+            <h3 class="text-[1.24rem] tracking-[0.06em]">{p.title}</h3>
+            <p class="text-[0.96rem] text-[rgba(245,238,225,0.72)] mt-3 leading-[1.65]">{p.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT SETS US APART -->
+  <section class="py-[clamp(78px,11vw,140px)] bg-paper">
+    <div class="mx-auto max-w-6xl px-6 grid md:grid-cols-2 gap-16 items-center">
+      <div class="reveal">
+        <p class="eyebrow mb-6">What Sets Us Apart</p>
+        <p class="font-serif italic text-ever leading-[1.42] mb-6" style="font-size:clamp(1.5rem,2.8vw,2rem);">&ldquo;{home.apartQuote}&rdquo;</p>
+        <p class="text-taupe mb-5">{home.apartBody}</p>
+        <p class="font-serif italic text-plum text-[1.15rem] mt-2">— Tracy Fannin, Founder</p>
+      </div>
+      <div class="reveal">
+        <figure class="plate aspect-[4/5]">
+          <img src="/images/travel/apart-oia.jpg" alt="A quiet terrace overlooking the sea at golden hour" class="absolute inset-0 w-full h-full object-cover" />
+          <figcaption class="plate-cap">Your story, from inspiration to homecoming</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAYS TO TRAVEL -->
+  <section class="py-[clamp(78px,11vw,140px)] bg-cream">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="text-center max-w-[54ch] mx-auto mb-14 reveal">
+        <p class="eyebrow mb-5">Destinations &amp; Experiences</p>
+        <h2 style="font-size:clamp(1.9rem,4vw,2.8rem);">Organized around moments, not maps</h2>
+        <p class="text-taupe mt-5">We don't hand you a list of places. We begin with the moment you're hoping to create, then find the corner of the world that holds it best.</p>
+      </div>
+      <div class="grid gap-7 md:grid-cols-3">
+        <article class="reveal">
+          <figure class="plate aspect-[3/4]">
+            <img src="/images/travel/family.jpg" alt="A family on the shore at sunset" class="absolute inset-0 w-full h-full object-cover" />
+            <figcaption class="plate-cap">Togetherness</figcaption>
+          </figure>
+          <span class="block text-[0.64rem] tracking-[0.26em] uppercase text-gold-deep mt-5">Family</span>
+          <h3 class="text-[1.28rem] text-ever mt-2">Multigenerational Travel</h3>
+          <p class="text-taupe text-[0.95rem] mt-2">Journeys that bring three generations together — effortless for everyone, so no one is left managing the details.</p>
+        </article>
+        <article class="reveal">
+          <figure class="plate aspect-[3/4]">
+            <img src="/images/travel/milestone.jpg" alt="A whitewashed village above the sea" class="absolute inset-0 w-full h-full object-cover" />
+            <figcaption class="plate-cap">Celebrations</figcaption>
+          </figure>
+          <span class="block text-[0.64rem] tracking-[0.26em] uppercase text-gold-deep mt-5">Milestones</span>
+          <h3 class="text-[1.28rem] text-ever mt-2">Milestone Journeys</h3>
+          <p class="text-taupe text-[0.95rem] mt-2">Anniversaries, honeymoons, and the birthdays that deserve more than a dinner reservation.</p>
+        </article>
+        <article class="reveal">
+          <figure class="plate aspect-[3/4]">
+            <img src="/images/travel/escape.jpg" alt="A calm infinity pool overlooking the water" class="absolute inset-0 w-full h-full object-cover" />
+            <figcaption class="plate-cap">Stillness</figcaption>
+          </figure>
+          <span class="block text-[0.64rem] tracking-[0.26em] uppercase text-gold-deep mt-5">Restoration</span>
+          <h3 class="text-[1.28rem] text-ever mt-2">Quiet Escapes</h3>
+          <p class="text-taupe text-[0.95rem] mt-2">Slow mornings, sea air, and the rare gift of nothing to plan and nowhere to be.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIERS TEASER -->
+  <section class="py-[clamp(78px,11vw,140px)] bg-cream">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="text-center max-w-[54ch] mx-auto mb-14 reveal">
+        <p class="eyebrow mb-5">How We Plan</p>
+        <h2 style="font-size:clamp(1.9rem,4vw,2.8rem);">Three ways to be guided</h2>
+        <p class="text-taupe mt-5">The consultation is always free. The planning is a paid, dedicated service — chosen to fit the journey you have in mind.</p>
+      </div>
+      <div class="grid gap-7 md:grid-cols-3">
+        {tiers.map((t) => (
+          <div class="bg-paper border border-[var(--color-line)] border-t-[3px] border-t-gold p-8 flex flex-col reveal">
+            <h3 class="text-[1.4rem] text-ever">{t.data.title}</h3>
+            <p class="text-gold-deep font-semibold text-[0.9rem] tracking-[0.04em] mt-1">{t.data.priceLabel}</p>
+            <p class="font-serif italic text-plum mt-4 mb-3">{t.data.tagline}</p>
+            <p class="text-taupe text-[0.95rem]">{t.data.bestFor}</p>
+          </div>
+        ))}
+      </div>
+      <div class="text-center mt-12 reveal"><a href="/how-we-plan" class="btn btn-ever">See How We Plan</a></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  {testimonials.length > 0 && (
+    <section class="py-[clamp(78px,11vw,140px)] bg-ever text-cream">
+      <div class="mx-auto max-w-4xl px-6 text-center">
+        <div class="rule rule-light max-w-[220px] mx-auto mb-9 reveal"><span class="dot"></span></div>
+        <p class="eyebrow eyebrow-light mb-10 reveal">In Their Words</p>
+        <div class="flex flex-col gap-12">
+          {testimonials.map((r) => (
+            <figure class="reveal">
+              <blockquote class="font-serif italic leading-[1.4]" style="font-size:clamp(1.2rem,2.4vw,1.7rem);color:#f0e6d4;">&ldquo;{r.data.quote}&rdquo;</blockquote>
+              <figcaption class="mt-5 text-[0.72rem] tracking-[0.2em] uppercase text-gold">{r.data.name}{r.data.detail && <span class="text-[rgba(245,238,225,0.5)]"> · {r.data.detail}</span>}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- STORY + INQUIRY CTA -->
+  <section class="relative py-[clamp(78px,11vw,140px)] text-cream text-center overflow-hidden"
+    style="background: radial-gradient(120% 100% at 50% 0%, #22493a 0%, #173229 55%, #0F241D 100%);">
+    <div class="relative z-10 mx-auto max-w-3xl px-6 reveal">
+      <p class="eyebrow eyebrow-light mb-6">Begin the Conversation</p>
+      <h2 class="mx-auto max-w-[20ch] leading-[1.15]" style="font-size:clamp(2rem,4.6vw,3.2rem);">{home.storyHeading}</h2>
+      <p class="font-serif italic mx-auto max-w-[40ch] mt-6 mb-9 leading-[1.5]" style="font-size:clamp(1.2rem,2.3vw,1.6rem);color:#f0e6d4;">{home.storyBody}</p>
+      <a href="/plan-your-journey" class="btn">Tell Us About Your Journey</a>
+    </div>
+  </section>
+
+</Layout>

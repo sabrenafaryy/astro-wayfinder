@@ -1,0 +1,147 @@
+---
+import Layout from "../layouts/Layout.astro";
+// TODO (pre-launch): wire form submission to Tern (hosted form link) or a form
+// endpoint (Formspree/Basin) + auto-acknowledgment email. Currently the form
+// shows a confirmation client-side but does not yet deliver the inquiry.
+const field = "font-sans text-base text-ink bg-paper border border-[var(--color-line)] px-4 py-3.5 w-full transition-[border-color,box-shadow] focus:outline-none focus:border-gold-deep focus:shadow-[0_0_0_3px_rgba(190,154,92,0.18)]";
+const label = "font-sans text-[0.72rem] tracking-[0.16em] uppercase text-ever font-semibold";
+---
+<Layout title="Plan Your Journey — Wayfinder & Co." description="Tell us about your journey. Share what you know and what you're dreaming about — we'll begin there.">
+  <section class="relative bg-ever text-cream py-[clamp(64px,9vw,110px)] text-center overflow-hidden"
+    style="background: radial-gradient(120% 100% at 50% 0%, #22493a 0%, #173229 55%, #0F241D 100%);">
+    <div class="mx-auto max-w-3xl px-6 relative z-10">
+      <p class="eyebrow eyebrow-light mb-5">Begin the Conversation</p>
+      <h1 style="font-size:clamp(2rem,5vw,3rem);">Every great journey begins with a single question.</h1>
+      <p class="font-serif italic mx-auto max-w-[26ch] mt-6 leading-[1.45]" style="font-size:clamp(1.2rem,2.4vw,1.7rem);color:#f0e6d4;">There's no pressure and no sales pitch — simply an invitation to imagine what's possible.</p>
+    </div>
+  </section>
+
+  <section class="py-[clamp(56px,8vw,110px)] bg-paper">
+    <div class="mx-auto max-w-3xl px-6">
+      <div id="formShell">
+        <div class="text-center max-w-[60ch] mx-auto mb-12">
+          <p class="eyebrow mb-3">Your Journey Begins with a Conversation</p>
+          <h2 style="font-size:clamp(1.8rem,4vw,2.6rem);">Tell Us About Your Journey</h2>
+          <p class="text-taupe mt-5">You don't need to have every detail figured out. Share what you know, what you're dreaming about, and what matters most. We'll begin there.</p>
+        </div>
+
+        <form id="inquiryForm" novalidate class="flex flex-col gap-6">
+          <div class="grid gap-6 sm:grid-cols-2">
+            <div class="flex flex-col gap-2">
+              <label class={label} for="f-name">Your Name <span class="text-gold-deep">*</span></label>
+              <input class={field} id="f-name" name="name" type="text" autocomplete="name" />
+              <span class="err hidden text-[0.74rem] text-[#9c3b2a]">Please share your name.</span>
+            </div>
+            <div class="flex flex-col gap-2">
+              <label class={label} for="f-email">Email Address <span class="text-gold-deep">*</span></label>
+              <input class={field} id="f-email" name="email" type="email" autocomplete="email" />
+              <span class="err hidden text-[0.74rem] text-[#9c3b2a]">Please add an email so we can reach you.</span>
+            </div>
+            <div class="flex flex-col gap-2">
+              <label class={label} for="f-phone">Phone Number <span class="text-taupe font-normal normal-case tracking-normal">— optional</span></label>
+              <input class={field} id="f-phone" name="phone" type="tel" autocomplete="tel" />
+            </div>
+            <div class="flex flex-col gap-2">
+              <label class={label} for="f-contact">How would you prefer I contact you?</label>
+              <select class={field} id="f-contact" name="contact"><option value="" disabled selected>Choose one</option><option>Email</option><option>Phone</option><option>Text</option></select>
+            </div>
+            <div class="flex flex-col gap-2">
+              <label class={label} for="f-who">Who will be traveling?</label>
+              <select class={field} id="f-who" name="who"><option value="" disabled selected>Choose one</option><option>Couple</option><option>Family</option><option>Friends</option><option>Solo</option><option>Group</option><option>Other</option></select>
+            </div>
+            <div class="flex flex-col gap-2">
+              <label class={label} for="f-count">How many travelers?</label>
+              <input class={field} id="f-count" name="count" type="number" min="1" inputmode="numeric" />
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label class={label} for="f-when">When are you hoping to travel?</label>
+            <input class={field} id="f-when" name="when" type="text" placeholder="Exact dates, or an approximate timeframe" />
+          </div>
+          <div class="flex flex-col gap-2">
+            <label class={label} for="f-where">Where are you considering?</label>
+            <textarea class={field} id="f-where" name="where" rows="2" placeholder="It's perfectly okay if you're not sure yet."></textarea>
+          </div>
+
+          <div class="grid gap-6 sm:grid-cols-2">
+            <div class="flex flex-col gap-2">
+              <label class={label} for="f-occasion">What are we celebrating?</label>
+              <select class={field} id="f-occasion" name="occasion"><option value="" disabled selected>Choose one</option><option>Anniversary</option><option>Honeymoon</option><option>Birthday</option><option>Family Time</option><option>Bucket-List Experience</option><option>Sporting or Special Event</option><option>Just Because</option><option>Other</option></select>
+            </div>
+            <div class="flex flex-col gap-2">
+              <label class={label} for="f-invest">Investment range <span class="text-taupe font-normal normal-case tracking-normal">— draft</span></label>
+              <select class={field} id="f-invest" name="invest"><option value="" disabled selected>Choose a range</option><option>Under $5,000</option><option>$5,000 – $8,000</option><option>$8,000 – $15,000</option><option>$15,000 – $25,000</option><option>$25,000+</option><option>I'm not sure yet — help me plan</option></select>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label class={label} for="f-imagine">What kind of experience are you imagining?</label>
+            <textarea class={field} id="f-imagine" name="imagine" rows="3"></textarea>
+          </div>
+          <div class="flex flex-col gap-2">
+            <label class={label} for="f-heard">How did you hear about Wayfinder &amp; Co.?</label>
+            <select class={field} id="f-heard" name="heard"><option value="" disabled selected>Choose one</option><option>Referral</option><option>Social Media</option><option>Web Search</option><option>Event</option><option>Returning Client</option><option>Other</option></select>
+          </div>
+
+          <div class="bg-white border border-[var(--color-line)] border-t-[3px] border-t-gold p-9 text-center mt-1 shadow-[0_24px_50px_-34px_rgba(15,36,29,0.4)]">
+            <div class="rule max-w-[200px] mx-auto mb-6"><span class="dot"></span></div>
+            <p class="font-serif italic text-plum text-[1.12rem] mb-2.5">Before we talk destinations, I'd love to know…</p>
+            <label for="f-story" class="block font-serif text-ever mb-5" style="font-size:clamp(1.4rem,3vw,2rem);">What story do you want this journey to tell?</label>
+            <textarea class={`${field} text-left`} id="f-story" name="story" rows="5"></textarea>
+            <p class="text-taupe text-[0.95rem] leading-[1.7] max-w-[56ch] mx-auto mt-6">There's no perfect answer. Maybe you want your children to remember their first glimpse of the ocean. Maybe this is finally the trip you've talked about for twenty years. Maybe you simply need time together. Whatever the story is, that's where thoughtful planning begins.</p>
+          </div>
+
+          <div class="text-center mt-2 flex flex-col items-center gap-3.5">
+            <button type="submit" class="btn border-none">Begin My Journey</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="confirm" hidden class="max-w-[640px] mx-auto text-center">
+        <h2 style="font-size:clamp(2rem,4.4vw,3rem);">Your journey has begun.</h2>
+        <p class="text-taupe mt-5 max-w-[52ch] mx-auto">Thank you for reaching out to Wayfinder &amp; Co. I'll personally review what you've shared and be in touch with the next step — including a time for us to talk.</p>
+        <p class="font-serif italic text-ever text-[1.16rem] leading-[1.5] mt-7">Exceptional travel begins with thoughtful planning, personalized service, and a trusted advisor by your side—from inspiration to homecoming.</p>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var form = document.getElementById("inquiryForm");
+      if (!form) return;
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function fieldWrap(el) { return el.closest("div"); }
+      ["f-name", "f-email"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", function () {
+          var w = fieldWrap(this); if (w) { var e = w.querySelector(".err"); if (e) e.classList.add("hidden"); this.classList.remove("border-[#9c3b2a]"); }
+        });
+      });
+      function validate() {
+        var checks = [
+          { id: "f-name", bad: function (v) { return !v; } },
+          { id: "f-email", bad: function (v) { return !v || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v); } },
+        ];
+        var firstBad = null;
+        checks.forEach(function (c) {
+          var el = document.getElementById(c.id), w = fieldWrap(el), e = w.querySelector(".err");
+          var isBad = c.bad(el.value.trim());
+          if (e) e.classList.toggle("hidden", !isBad);
+          el.classList.toggle("border-[#9c3b2a]", isBad);
+          if (isBad && !firstBad) firstBad = el;
+        });
+        if (firstBad) firstBad.focus();
+        return !firstBad;
+      }
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!validate()) return;
+        document.getElementById("formShell").setAttribute("hidden", "");
+        var c = document.getElementById("confirm");
+        c.hidden = false;
+        document.getElementById("plan-top") && document.getElementById("plan-top").scrollIntoView();
+        window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      });
+    })();
+  </script>
+</Layout>

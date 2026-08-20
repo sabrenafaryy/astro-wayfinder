@@ -1,0 +1,42 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getCollection } from "astro:content";
+const tiers = (await getCollection("tiers")).sort((a, b) => a.data.order - b.data.order);
+---
+<Layout title="How We Plan — Wayfinder & Co." description="The consultation is free; the planning is a dedicated, paid service. Three tiers — Essentials, Signature, and Blueprint — chosen to fit your journey.">
+  <section class="bg-ever text-cream py-[clamp(70px,10vw,120px)] text-center">
+    <div class="mx-auto max-w-3xl px-6">
+      <p class="eyebrow eyebrow-light mb-5">How We Plan</p>
+      <h1 style="font-size:clamp(2rem,5vw,3rem);">A conversation first. Then a plan.</h1>
+      <p class="text-[rgba(245,238,225,0.75)] mt-6 max-w-[54ch] mx-auto">Your first conversation with us is always complimentary. When we begin planning, it becomes a dedicated professional service — with a planning fee chosen to match the journey you have in mind, separate from any supplier arrangements.</p>
+    </div>
+  </section>
+
+  <section class="py-[clamp(64px,9vw,120px)] bg-paper">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="grid gap-8 md:grid-cols-3">
+        {tiers.map((t) => (
+          <div class="bg-white border border-[var(--color-line)] border-t-[3px] border-t-gold p-9 flex flex-col reveal">
+            <h2 class="text-[1.5rem] text-ever">{t.data.title}</h2>
+            <p class="text-gold-deep font-semibold text-[0.92rem] tracking-[0.04em] mt-1.5">{t.data.priceLabel}</p>
+            <p class="font-serif italic text-plum mt-4 mb-4 text-[1.08rem]">{t.data.tagline}</p>
+            <p class="text-taupe text-[0.96rem] mb-6">{t.data.bestFor}</p>
+            <ul class="mt-auto flex flex-col gap-2.5 border-t border-[var(--color-line)] pt-6">
+              {t.data.includes.map((i) => (
+                <li class="relative pl-6 text-[0.93rem] text-ink">
+                  <span class="absolute left-0 top-[9px] w-[7px] h-[7px] rotate-45 border border-gold-deep"></span>{i}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <div class="max-w-[60ch] mx-auto mt-16 text-center reveal">
+        <div class="rule max-w-[200px] mx-auto mb-7"><span class="dot"></span></div>
+        <p class="text-taupe text-[0.98rem]">Traveling as a group? The lead traveler pays the full planning fee, and companions join at a reduced companion rate. We'll walk through exactly what your journey involves — and what to expect — on our first call.</p>
+        <a href="/plan-your-journey" class="btn btn-ever mt-8">Start With a Conversation</a>
+      </div>
+    </div>
+  </section>
+</Layout>
